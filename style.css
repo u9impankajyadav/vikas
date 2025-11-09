@@ -1,0 +1,776 @@
+/* Global Variables */
+:root {
+    --primary-color: #6a4a4a; /* Deeper, more elegant primary */
+    --secondary-color: #4f3333; /* Even darker secondary */
+    --background-light: #fefcf7; /* Very light, almost white for cards */
+    --background-dark: #f0e6da; /* Muted background for sections */
+    --text-color: #2c2c2c;
+    --accent-color: #a87e22; /* Richer, more subdued gold */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --font-script: 'Great Vibes', cursive;
+}
+
+/* Base Styles */
+body {
+    font-family: var(--font-body);
+    line-height: 1.8;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-dark);
+    color: var(--text-color);
+    scroll-behavior: smooth;
+    overflow-x: hidden; 
+    min-height: 100vh; /* Ensure body takes full height for proper overlay */
+}
+
+/* Preloader */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--background-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+}
+
+#preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader {
+    border: 8px solid rgba(0,0,0,0.1); 
+    border-top: 8px solid var(--accent-color); 
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Background Overlay with Parallax */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('assets/752dc7a2b5e555d9e4067358b2d5201a.jpg') center center / cover no-repeat fixed; /* Elegant image background */
+    background-size: cover;
+    background-attachment: fixed; 
+    z-index: -2; /* Placed behind content and preloader */
+    opacity: 0.8;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh; /* Full viewport height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    background: linear-gradient(to bottom, var(--primary-color) 0%, rgba(106, 74, 74, 0.7) 100%), url('https://images.pexels.com/photos/16892550/pexels-photo-16892550/free-photo-of-indian-wedding-decorations.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') center center / cover no-repeat; /* Indian wedding decoration background */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    animation: fadeIn 1.5s ease-out;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/white-tiles.png'); /* Subtle pattern on hero */
+    opacity: 0.1; /* Very subtle */
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    max-width: 900px;
+    animation: slideInUp 1.5s ease-out 0.5s backwards;
+}
+
+.top-blessing {
+    font-family: var(--font-script);
+    font-size: 2.5em;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+}
+
+.ganesha-image {
+    width: 120px; /* Adjust size as needed */
+    height: auto;
+    margin: 1rem auto;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.hero-tagline {
+    font-family: var(--font-body);
+    font-size: 1.5em;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.9);
+}
+
+.main-title {
+    font-family: var(--font-heading);
+    font-size: 5.5em;
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: 5px;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+    color: #fff;
+}
+
+.and-symbol {
+    font-family: var(--font-script);
+    color: var(--accent-color);
+    font-size: 0.8em;
+    vertical-align: super;
+    margin: 0 15px;
+}
+
+.hero-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.8em;
+    font-style: italic;
+    margin-top: 2rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.8);
+}
+
+.countdown-timer {
+    margin-top: 3rem;
+    background-color: rgba(0,0,0,0.4);
+    padding: 25px 30px;
+    border-radius: 70px;
+    display: inline-block;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    animation: scaleIn 1.5s ease-out 1s backwards;
+}
+
+#countdown {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2em;
+    font-weight: 700;
+    color: var(--accent-color);
+    display: flex;
+    gap: 30px;
+}
+
+#countdown div {
+    background-color: rgba(255,255,255,0.95);
+    color: var(--primary-color);
+    padding: 15px 20px;
+    border-radius: 12px;
+    min-width: 100px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease-in-out;
+}
+
+#countdown div:hover {
+    transform: translateY(-8px) scale(1.08);
+    background-color: var(--accent-color);
+    color: #fff;
+}
+
+#countdown div:hover span {
+    color: #fff;
+}
+
+#countdown span {
+    display: block;
+    font-size: 0.7em;
+    font-weight: 500;
+    color: #777;
+    margin-top: 8px;
+}
+
+/* Main Content Sections */
+main {
+    padding: 60px;
+    max-width: 1200px;
+    margin: 50px auto;
+    background: #fff;
+    box-shadow: 0 0 50px rgba(0,0,0,0.3);
+    border-radius: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.content-section {
+    margin-bottom: 60px;
+    padding: 40px;
+    border-radius: 15px;
+    background: linear-gradient(to bottom right, var(--background-light), #fdfcf9);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.6s ease-out;
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+.content-section.slide-in-left {
+    transform: translateX(-100px);
+}
+
+.content-section.slide-in-right {
+    transform: translateX(100px);
+}
+
+.content-section.zoom-in {
+    transform: scale(0.9);
+}
+
+.content-section.is-visible {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+}
+
+.content-section:hover {
+    transform: translateY(-12px) scale(1.01);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.25);
+}
+
+.section-heading {
+    font-family: var(--font-heading);
+    font-size: 3.5em;
+    color: var(--primary-color);
+    border-bottom: 5px solid var(--accent-color);
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+    text-align: center;
+    position: relative;
+}
+
+.section-heading::after {
+    content: '\2766'; 
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--accent-color);
+    font-size: 0.8em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.couple-details-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 40px;
+}
+
+.couple-block {
+    background-color: var(--background-light);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    text-align: center;
+    flex: 1 1 40%;
+    max-width: 45%;
+    transition: background-color 0.4s ease, transform 0.4s ease;
+}
+
+.couple-block:hover {
+    background-color: #f5f2eb;
+    transform: translateY(-8px);
+}
+
+.couple-names {
+    font-family: var(--font-script);
+    font-size: 2.8em;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.description {
+    font-size: 1.15em;
+    color: #555;
+    line-height: 1.8;
+}
+
+.wedding-date-text {
+    font-family: var(--font-heading);
+    font-size: 2.5em;
+    text-align: center;
+    margin-top: 50px;
+    color: var(--primary-color);
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.event-date-highlight {
+    font-family: var(--font-body);
+    font-size: 1.3em;
+    text-align: center;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-top: 25px;
+}
+
+.event-date-highlight span {
+    color: var(--primary-color);
+    font-weight: 800;
+}
+
+.events-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.events-list li {
+    background: var(--background-light);
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: background-color 0.4s ease, transform 0.4s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2em;
+    color: var(--text-color);
+}
+
+.events-list li:hover {
+    background-color: var(--accent-color);
+    color: #fff;
+    transform: translateY(-8px);
+}
+
+.events-list li span {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.events-list li:hover span {
+    color: #fff;
+}
+
+.venue-text {
+    font-family: var(--font-heading);
+    font-size: 2em;
+    text-align: center;
+    margin-top: 45px;
+    color: var(--accent-color);
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.rsvp-contact-info {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.rsvp-contact-info p {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.family-acknowledgement {
+    font-style: italic;
+    color: #666;
+    font-size: 1.1em;
+}
+
+.invitation-origin {
+    font-family: var(--font-script);
+    font-size: 2.2em;
+    text-align: center;
+    margin-top: 30px;
+    color: var(--secondary-color);
+}
+
+.personalized-message {
+    font-family: var(--font-script);
+    font-size: 2.8em;
+    color: var(--accent-color);
+    text-align: center;
+    margin-top: 20px;
+    line-height: 1.3;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.guest-label {
+    display: block;
+    margin-bottom: 25px;
+    font-weight: 700;
+    font-size: 1.6em;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.guest-name-input {
+    width: 50%;
+    max-width: 500px;
+    padding: 20px 30px;
+    border: 4px solid var(--primary-color);
+    border-radius: 40px;
+    font-size: 1.4em;
+    text-align: center;
+    display: block;
+    margin: 25px auto;
+    transition: border-color 0.6s ease, box-shadow 0.6s ease, transform 0.4s ease;
+}
+
+.guest-name-input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 25px rgba(168, 126, 34, 0.7);
+    transform: scale(1.03);
+    outline: none;
+}
+
+.page-footer {
+    text-align: center;
+    padding: 60px;
+    background-color: var(--primary-color);
+    color: #fff;
+    margin-top: 70px;
+    font-size: 1.3em;
+    box-shadow: 0 -10px 20px rgba(0,0,0,0.5);
+    animation: fadeInUp 1.5s ease-out 1s backwards;
+}
+
+.page-footer p {
+    margin: 12px 0;
+}
+
+.footer-message {
+    font-family: var(--font-script);
+    font-size: 2em;
+    color: var(--accent-color);
+    margin-top: 25px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-90px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(90px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .main-title {
+        font-size: 4.5em;
+    }
+    .hero-subtitle {
+        font-size: 1.6em;
+    }
+    #countdown {
+        gap: 20px;
+    }
+    #countdown div {
+        min-width: 85px;
+        padding: 12px 15px;
+    }
+    main {
+        padding: 40px;
+    }
+    .content-section {
+        padding: 30px;
+    }
+    .section-heading {
+        font-size: 3em;
+    }
+    .couple-details-wrapper {
+        gap: 40px;
+    }
+    .couple-block {
+        max-width: 90%;
+        flex: 1 1 90%;
+    }
+    .wedding-date-text {
+        font-size: 2em;
+    }
+    .events-list {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    .guest-name-input {
+        width: 60%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        height: 80vh;
+    }
+    .top-blessing {
+        font-size: 2em;
+    }
+    .hero-tagline {
+        font-size: 1.3em;
+    }
+    .main-title {
+        font-size: 3.5em;
+        letter-spacing: 3px;
+    }
+    .and-symbol {
+        font-size: 0.7em;
+        margin: 0 10px;
+    }
+    .hero-subtitle {
+        font-size: 1.5em;
+    }
+    .countdown-timer {
+        padding: 18px 22px;
+    }
+    #countdown {
+        font-size: 1.8em;
+        gap: 15px;
+    }
+    #countdown div {
+        min-width: 75px;
+        padding: 10px 12px;
+    }
+    main {
+        padding: 30px;
+        margin: 30px auto;
+    }
+    .content-section {
+        padding: 25px;
+        margin-bottom: 40px;
+    }
+    .section-heading {
+        font-size: 2.5em;
+        padding-bottom: 15px;
+        margin-bottom: 30px;
+    }
+    .section-heading::after {
+        bottom: -10px;
+        font-size: 0.7em;
+    }
+    .couple-block {
+        padding: 30px;
+    }
+    .couple-names {
+        font-size: 2.2em;
+    }
+    .description {
+        font-size: 1.05em;
+    }
+    .wedding-date-text {
+        font-size: 1.8em;
+        margin-top: 40px;
+    }
+    .event-date-highlight {
+        font-size: 1.1em;
+    }
+    .events-list {
+        gap: 15px;
+    }
+    .events-list li {
+        font-size: 1.1em;
+        padding: 15px 20px;
+    }
+    .venue-text {
+        font-size: 1.6em;
+        margin-top: 35px;
+    }
+    .rsvp-contact-info p {
+        font-size: 1.1em;
+    }
+    .family-acknowledgement {
+        font-size: 0.95em;
+    }
+    .invitation-origin {
+        font-size: 1.8em;
+    }
+    .guest-label {
+        font-size: 1.4em;
+        margin-bottom: 20px;
+    }
+    .guest-name-input {
+        width: 70%;
+        padding: 15px 20px;
+        font-size: 1.2em;
+        margin: 20px auto;
+    }
+    .page-footer {
+        padding: 40px;
+        font-size: 1.1em;
+    }
+    .footer-message {
+        font-size: 1.6em;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        height: 70vh;
+    }
+    .top-blessing {
+        font-size: 1.8em;
+    }
+    .hero-tagline {
+        font-size: 1em;
+    }
+    .main-title {
+        font-size: 2.5em;
+        letter-spacing: 2px;
+    }
+    .and-symbol {
+        font-size: 0.6em;
+        margin: 0 8px;
+    }
+    .hero-subtitle {
+        font-size: 1.2em;
+    }
+    .countdown-timer {
+        padding: 15px 18px;
+    }
+    #countdown {
+        font-size: 1.4em;
+        gap: 10px;
+    }
+    #countdown div {
+        min-width: 60px;
+        padding: 8px 10px;
+    }
+    main {
+        padding: 20px;
+        margin-top: 20px;
+    }
+    .content-section {
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+    .section-heading {
+        font-size: 2em;
+        padding-bottom: 12px;
+        margin-bottom: 25px;
+    }
+    .section-heading::after {
+        bottom: -8px;
+        font-size: 0.6em;
+    }
+    .couple-block {
+        padding: 25px;
+    }
+    .couple-names {
+        font-size: 1.8em;
+    }
+    .description {
+        font-size: 0.95em;
+    }
+    .wedding-date-text {
+        font-size: 1.5em;
+        margin-top: 30px;
+    }
+    .event-date-highlight {
+        font-size: 1em;
+    }
+    .events-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .events-list li {
+        font-size: 0.95em;
+        padding: 12px 15px;
+    }
+    .venue-text {
+        font-size: 1.4em;
+        margin-top: 30px;
+    }
+    .rsvp-contact-info p {
+        font-size: 1em;
+    }
+    .invitation-origin {
+        font-size: 1.5em;
+    }
+    .guest-label {
+        font-size: 1.2em;
+        margin-bottom: 15px;
+    }
+    .guest-name-input {
+        width: 90%;
+        padding: 12px 15px;
+        font-size: 1em;
+        margin: 15px auto;
+    }
+    .page-footer {
+        padding: 30px;
+        font-size: 0.9em;
+    }
+    .footer-message {
+        font-size: 1.4em;
+    }
+}
+
